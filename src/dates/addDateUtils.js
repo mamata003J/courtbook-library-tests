@@ -16,8 +16,9 @@ export function addDays(date, days) {
  * @returns {Date}
  */
 export function addHours(date, hours) {
-  date.setHours(date.getHours() + hours);
-  return date;
+  // Returns a new Date so the caller's date is not modified. Adding
+  // milliseconds also supports fractional hours (e.g. 1.5 h = 90 min).
+  return new Date(date.getTime() + hours * 60 * 60 * 1000);
 }
 
 /**

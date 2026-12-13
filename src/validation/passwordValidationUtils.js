@@ -4,7 +4,8 @@
  * @returns {boolean}
  */
 export function hasUppercase(str) {
-  return /[A-Z]/.test(str);
+  // \p{Lu} matches any uppercase letter, including Å, Ä and Ö.
+  return /\p{Lu}/u.test(str);
 }
 
 /**
@@ -22,7 +23,7 @@ export function hasLowercase(str) {
  * @returns {boolean}
  */
 export function hasNumber(str) {
-  return str.match(/[0-9]/);
+  return /[0-9]/.test(str);
 }
 
 /**
@@ -32,5 +33,5 @@ export function hasNumber(str) {
  * @returns {boolean}
  */
 export function hasMinimumLength(str, length) {
-  return str.length >= length + 1;
+  return str.length >= length;
 }

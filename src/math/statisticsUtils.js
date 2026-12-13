@@ -31,6 +31,7 @@ export function max(arr) {
  * @returns {number} Sum of values.
  */
 export function sum(arr) {
-  return arr.reduce((total, value) => total + value);
+  // The initial value 0 makes sum([]) return 0 instead of throwing.
+  return arr.reduce((total, value) => total + value, 0);
 }
 

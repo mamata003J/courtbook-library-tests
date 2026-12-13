@@ -4,7 +4,9 @@
  * @returns {boolean}
  */
 export function isEmail(str) {
-  return !str.includes("@");
+  // local@domain.tld: no whitespace, exactly one "@", and a domain made of
+  // non-empty labels separated by dots (at least one dot).
+  return typeof str === "string" && /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(str);
 }
 
 /**

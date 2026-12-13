@@ -25,5 +25,9 @@ export function ceil(n) {
  */
 export function roundTo(n, decimals) {
   const factor = 10 ** decimals;
-  return Math.round(n * factor) / factor;
+  // toPrecision(15) removes binary floating point noise (1.005 * 100 is
+  // 100.49999999999999), and rounding the absolute value rounds halves
+  // away from zero for negative numbers too.
+  const scaled = Number((Math.abs(n) * factor).toPrecision(15));
+  return (Math.sign(n) * Math.round(scaled)) / factor;
 }
