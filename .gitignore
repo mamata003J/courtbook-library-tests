@@ -1,0 +1,21 @@
+# Dependencies (reproducible with `npm ci`)
+node_modules/
+
+# Generated test coverage reports
+coverage/
+
+# Vitest cache and report output
+.vitest/
+
+# Logs
+npm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,19 @@
+{
+  "name": "courtbook-library-tests",
+  "version": "1.0.0",
+  "description": "Unit tests for the AT00CK37-3004 utility library, prioritised for the CourtBook court booking application",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "vitest run",
+    "coverage": "vitest run --coverage"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@vitest/coverage-v8": "5.1.2",
+    "vitest": "5.1.2"
+  }
+}
